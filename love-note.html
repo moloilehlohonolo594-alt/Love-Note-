@@ -6,6 +6,7 @@
 <title>For Reabetswe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
   :root{
     --rose: #E8B4BC;
@@ -204,6 +205,36 @@
     opacity: 0.75;
     font-weight: 600;
     letter-spacing: 0.02em;
+    margin-bottom: 20px;
+  }
+
+  .qr-container{
+    display: flex;
+    justify-content: center;
+    margin: 20px 0 0;
+    padding: 12px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 12px;
+  }
+
+  #qrcode{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #qrcode img{
+    max-width: 150px;
+    height: auto;
+  }
+
+  .qr-label{
+    font-size: 11px;
+    color: var(--wine);
+    opacity: 0.65;
+    margin-top: 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .stamp-date{
@@ -248,6 +279,13 @@
           and I need you to know you never have to doubt my love for you.
         </p>
         <p class="signoff">I love you, my 17·12·23.</p>
+        
+        <div class="qr-container">
+          <div>
+            <div id="qrcode"></div>
+            <p class="qr-label">Scan to revisit</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -271,6 +309,20 @@
 
   document.getElementById('sealBtn').addEventListener('click', () => {
     document.getElementById('stage').classList.add('opened');
+    
+    // Generate QR code after the letter is revealed
+    setTimeout(() => {
+      const qrContainer = document.getElementById('qrcode');
+      qrContainer.innerHTML = ''; // Clear any previous QR code
+      const currentUrl = window.location.href;
+      new QRCode(qrContainer, {
+        text: currentUrl,
+        width: 150,
+        height: 150,
+        colorDark: '#5C2A3D',
+        colorLight: '#FDF3EE'
+      });
+    }, 100);
   });
 </script>
 
